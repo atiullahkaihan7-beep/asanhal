@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AsanHal (اسان حل | راه حل) - Free everyday tools, calendar, mini word, mini excel, weather, maps, dictionary, articles and legal pages in Pashto, Dari and English by Atiullah Kaihan." />
+  <meta name="author" content="اطيع اللّٰه کيهان (Atiullah Kaihan)" />
+  <title>AsanHal — اسان حل | راه حل</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --success: #15803d;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .creator-badge {
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-link-btn:hover,
+    .nav-link-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 0.35rem;
+      background: var(--surface-2);
+      padding: 0.2rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 0.35rem 0.7rem;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    /* Top Bar inside Subpages */
+    .page-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .back-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .back-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto 1.25rem;
+      font-size: 1.02rem;
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 560px;
+      padding: 0.85rem 1.1rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      background: var(--surface-2);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    /* Cards Grid on Home */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .module-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      text-align: start;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .module-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    .module-icon {
+      font-size: 1.65rem;
+      line-height: 1;
+    }
+
+    .module-card h2 {
+      font-size: 1.12rem;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .module-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .module-cta {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Panel / Page Card */
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+
+    .panel-card h2 {
+      font-size: 1.35rem;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+
+    .panel-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.15rem;
+    }
+
+    /* Form Controls & Buttons */
+    .row-controls {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    input[type="date"],
+    input[type="text"],
+    input[type="number"],
+    input[type="file"],
+    select,
+    textarea {
+      padding: 0.65rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface-2);
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-success {
+      background: var(--success);
+    }
+
+    .btn-success:hover {
+      background: #166534;
+    }
+
+    .result-banner {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      color: var(--text);
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      font-weight: 700;
+      margin-top: 0.85rem;
+    }
+
+    /* Calendar Grid */
+    .dates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .date-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .date-box .label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .date-box .val {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* Mini Word */
+    .editor-toolbar {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.65rem;
+    }
+
+    .word-area {
+      width: 100%;
+      min-height: 240px;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      font-size: 1.02rem;
+      line-height: 1.75;
+      overflow-y: auto;
+    }
+
+    .word-area[data-bold="true"] {
+      font-weight: 700;
+    }
+
+    .word-area[data-italic="true"] {
+      font-style: italic;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+
+    .stat-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+      text-align: center;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+
+    /* Mini Excel */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 0.5rem;
+    }
+
+    table.sheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 480px;
+      background: var(--surface);
+    }
+
+    table.sheet-table th,
+    table.sheet-table td {
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.6rem;
+      text-align: center;
+    }
+
+    table.sheet-table th {
+      background: var(--surface-2);
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    table.sheet-table td[contenteditable="true"]:focus {
+      outline: 2px solid var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Weather & Maps */
+    .weather-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+    }
+
+    .weather-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .weather-temp {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0.25rem 0;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 380px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 0.75rem;
+    }
+
+    /* Dictionary */
+    .dict-list {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .dict-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Articles */
+    .articles-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1rem;
+    }
+
+    .article-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .article-card:hover {
+      border-color: var(--primary);
+    }
+
+    .article-card h3 {
+      color: var(--primary);
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .article-body {
+      white-space: pre-line;
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    /* Legal Lists */
+    .legal-list {
+      padding-inline-start: 1.35rem;
+      display: grid;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand-group">
+        <button class="brand-logo" id="brandLogo" onclick="navigateTo('home')">AsanHal — اسان حل</button>
+        <span class="creator-badge" id="creatorBadge">جوړوونکی: اطيع اللّٰه کيهان</span>
+      </div>
+
+      <div class="header-actions">
+        <button class="nav-link-btn" id="hdrAboutBtn" onclick="navigateTo('about')">زموږ په اړه</button>
+        <button class="nav-link-btn" id="hdrPrivacyBtn" onclick="navigateTo('privacy')">د محرمیت پالیسي</button>
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button class="lang-btn active" id="btn-ps" onclick="setLanguage('ps')">پښتو</button>
+          <button class="lang-btn" id="btn-fa" onclick="setLanguage('fa')">دری</button>
+          <button class="lang-btn" id="btn-en" onclick="setLanguage('en')">English</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view-section active">
+      <div class="hero">
+        <h1 id="heroTitle">د ورځنیو ستونزو اسانه، چټک او وړیا حل</h1>
+        <p id="heroSubtitle">په پښتو، دري او انګلیسي ژبو کې هره برخه په جلا پاڼه کې پرانیزئ او بې له لګښت څخه ګټه ترې واخلئ.</p>
+        <input type="text" id="homeSearch" class="search-input" oninput="filterHomeCards()" placeholder="دلته برخه یا وسیله ولټوئ (تقویم، ورد، اکسل، هوا، نقشه، ډیکشنري...)" />
+      </div>
+
+      <div class="modules-grid" id="modulesGrid">
+        <button class="module-card" data-keywords="calendar date hijri shamsi qamari gregorian تقویم تاریخ عیسوي هجري شمسي قمري حسابي" onclick="navigateTo('calendar')">
+          <div>
+            <div class="module-icon">📅</div>
+            <h2 id="m-calendar-t">تقویم او حسابي نېټه</h2>
+            <p id="m-calendar-d">د نن ورځې عیسوي، هجري شمسي او هجري قمري نېټې او حسابي نېټې په جلا پاڼه کې وګورئ.</p>
+          </div>
+          <span class="module-cta" id="openLabel1">پاڼه پرانیزئ ←</span>
+        </button>
+
+        <button class="module-card" data-keywords="word document doc text editor ورد لیکنه سند" onclick="navigateTo('word')">
+          <div>
+            <div class="module-icon">📝</div>
+            <h2 id="m-word-t">Mini Word (د سند لیکنه)</h2>
+            <p id="m-word-d">متن ولیکئ، فارمټ یې کړئ، کلمې وشمېرئ او د .doc فایل په توګه یې ډاونلوډ کړئ.</p>
+          </div>
+          <span class="module-cta" id="openLabel2">پاڼه پرانیزئ ←</span>
+        </button>
+
+        <button class="module-card" data-keywords="excel sheet table sum csv اکسل جدول حساب" onclick="navigateTo('excel')">
+          <div>
+            <div class="module-icon">📊</div>
+            <h2 id="m-excel-t">Mini Excel (جدول او حساب)</h2>
+            <p id="m-excel-d">جدول جوړ کړئ، شمېرې جمع کړئ، قطار او ستون زیات کړئ او .csv فایل واخلئ.</p>
+          </div>
+          <span class="module-cta" id="openLabel3">پاڼه پرانیزئ ←</span>
+        </button>
+
+        <button class="module-card" data-keywords="weather temperature wind هوا حالات تودوخه" onclick="navigateTo('weather')">
+          <div>
+            <div class="module-icon">🌤️</div>
+            <h2 id="m-weather-t">د هوا حالات</h2>
+            <p id="m-weather-d">د مهمو ښارونو د هوا معلومات، تودوخه او د لټون برخه په جلا پاڼه کې وګورئ.</p>
+          </div>
+          <span class="module-cta" id="openLabel4">پاڼه پرانیزئ ←</span>
+        </button>
+
+        <button class="module-card" data-keywords="map google maps location نقشه ګوګل مېپ" onclick="navigateTo('maps')">
+          <div>
+            <div class="module-icon">🗺️</div>
+            <h2 id="m-maps-t">ګوګل مېپ (نقشه)</h2>
+            <p id="m-maps-d">ښارونه او ځایونه په نقشه کې وپلټئ یا یې په Google Maps کې پرانیزئ.</p>
+          </div>
+          <span class="module-cta" id="openLabel5">پاڼه پرانیزئ ←</span>
+        </button>
+
+        <button class="module-card" data-keywords="dictionary translation words offline ډیکشنري ژباړه کلمې" onclick="navigateTo('dictionary')">
+          <div>
+            <div class="module-icon">📖</div>
+            <h2 id="m-dict-t">آفلاین ډیکشنري</h2>
+            <p id="m-dict-d">د پښتو، دري او انګلیسي ترمنځ د اړینو کلمو ژباړه او لټون بې له انټرنیټه.</p>
+          </div>
+          <span class="module-cta" id="openLabel6">پاڼه پرانیزئ ←</span>
+        </button>
+
+        <button class="module-card" data-keywords="articles news daily guides ورځني مطالب لیکنې لارښودونه" onclick="navigateTo('articles')">
+          <div>
+            <div class="module-icon">📰</div>
+            <h2 id="m-articles-t">ورځني مطالب</h2>
+            <p id="m-articles-d">ګټورې ورځنۍ لیکنې وګورئ او هره مقاله په خپله جلا پاڼه کې بشپړه ولولئ.</p>
+          </div>
+          <span class="module-cta" id="openLabel7">پاڼه پرانیزئ ←</span>
+        </button>
+
+        <button class="module-card" data-keywords="age calculator عمر محاسبه" onclick="navigateTo('age')">
+          <div>
+            <div class="module-icon">🎂</div>
+            <h2 id="m-age-t">د عمر محاسبه کوونکی</h2>
+            <p id="m-age-d">د زیږون له نېټې څخه خپل دقیق عمر په کلونو، میاشتو او ورځو کې معلوم کړئ.</p>
+          </div>
+          <span class="module-cta" id="openLabel8">پاڼه پرانیزئ ←</span>
+        </button>
+
+        <button class="module-card" data-keywords="image compress photo size عکس حجم کمول" onclick="navigateTo('image')">
+          <div>
+            <div class="module-icon">🖼️</div>
+            <h2 id="m-image-t">د عکس حجم کمول</h2>
+            <p id="m-image-d">د عکس اندازه په خپل براوزر کې کمه کړئ او نوي حجم سره یې ډاونلوډ کړئ.</p>
+          </div>
+          <span class="module-cta" id="openLabel9">پاڼه پرانیزئ ←</span>
+        </button>
+
+        <button class="module-card" data-keywords="password generator پټنوم پاسورډ" onclick="navigateTo('password')">
+          <div>
+            <div class="module-icon">🔐</div>
+            <h2 id="m-pass-t">پیاوړی پاسورډ جوړوونکی</h2>
+            <p id="m-pass-d">د حسابونو د امنیت لپاره خوندي او تصادفي پټنوم جوړ او کاپي کړئ.</p>
+          </div>
+          <span class="module-cta" id="openLabel10">پاڼه پرانیزئ ←</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 1. CALENDAR & ARITHMETIC DATE PAGE -->
+    <section id="view-calendar" class="view-section">
+      <div class="page-topbar">
+        <button class="back-btn" onclick="navigateTo('home')">← کور پاڼه</button>
+        <span class="creator-badge">📅 تقویم او حسابي نېټه</span>
+      </div>
+
+      <div class="panel-card">
+        <h2 id="calTitle">د نن ورځې نېټې (عیسوي، هجري شمسي، هجري قمري)</h2>
+        <p class="panel-sub" id="calSub">درې واړه تقویمونه او حسابي نېټې په یو ځای کې وګورئ.</p>
+
+        <div class="dates-grid">
+          <div class="date-box">
+            <div class="label" id="lblGregorian">عیسوي نېټه (Gregorian)</div>
+            <div class="val" id="valGregorian">—</div>
+          </div>
+          <div class="date-box">
+            <div class="label" id="lblShamsi">هجري شمسي نېټه (Solar Hijri)</div>
+            <div class="val" id="valShamsi">—</div>
+          </div>
+          <div class="date-box">
+            <div class="label" id="lblQamari">هجري قمري نېټه (Lunar Hijri)</div>
+            <div class="val" id="valQamari">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2 id="arithTitle">حسابي نېټې (د دوو نېټو ترمنځ توپیر او ورځې زیاتول/کمول)</h2>
+        <p class="panel-sub" id="arithSub">د دوو نېټو ترمنځ د ورځو شمېر وګورئ یا له یوې نېټې څخه مخکې/وروسته نېټه پیدا کړئ.</p>
+
+        <div class="row-controls">
+          <label><span id="lblStartDate">لومړۍ نېټه:</span> <input type="date" id="startDate" onchange="calcDateDiff()" /></label>
+          <label><span id="lblEndDate">دوهمه نېټه:</span> <input type="date" id="endDate" onchange="calcDateDiff()" /></label>
+          <button class="btn" id="btnCalcDiff" onclick="calcDateDiff()">توپیر محاسبه کړه</button>
+        </div>
+        <div id="diffResult" class="result-banner" style="display:none;"></div>
+
+        <hr style="margin: 1.25rem 0; border: none; border-top: 1px solid var(--border);" />
+
+        <div class="row-controls">
+          <label><span id="lblBaseDate">بنسټیزه نېټه:</span> <input type="date" id="baseDate" /></label>
+          <label><span id="lblDaysCount">د ورځو شمېر (+/-):</span> <input type="number" id="daysOffset" value="30" /></label>
+          <button class="btn btn-success" id="btnAddDays" onclick="calcOffsetDate()">نوې نېټه پیدا کړه</button>
+        </div>
+        <div id="offsetResult" class="result-banner" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- 2. MINI WORD PAGE -->
+    <section id="view-word" class="view-section">
+      <div class="page-topbar">
+        <button class="back-btn" onclick="navigateTo('home')">← کور پاڼه</button>
+        <span class="creator-badge">📝 Mini Word</span>
+      </div>
+
+      <div class="panel-card">
+        <h2 id="wordTitle">Mini Word — د سند او متن لیکلو پاڼه</h2>
+        <p class="panel-sub" id="wordSub">لاندې متن ولیکئ، بڼه یې بدله کړئ او د Word (.doc) فایل په توګه یې ډاونلوډ کړئ.</p>
+
+        <div class="editor-toolbar">
+          <button class="btn btn-secondary" id="btnBold" onclick="toggleWordStyle('bold')"><b>B</b></button>
+          <button class="btn btn-secondary" id="btnItalic" onclick="toggleWordStyle('italic')"><i>I</i></button>
+          <button class="btn btn-secondary" id="btnClearWord" onclick="clearWord()">پاکول</button>
+          <button class="btn btn-success" id="btnDownloadDoc" onclick="downloadDoc()">.DOC ډاونلوډ</button>
+        </div>
+
+        <div id="wordEditor" class="word-area" contenteditable="true" oninput="updateWordStats()"></div>
+
+        <div class="stats-row">
+          <div class="stat-card"><strong id="wWords">0</strong><span id="wLblWords">کلمې</span></div>
+          <div class="stat-card"><strong id="wChars">0</strong><span id="wLblChars">توري</span></div>
+          <div class="stat-card"><strong id="wParas">0</strong><span id="wLblParas">پراګرافونه</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MINI EXCEL PAGE -->
+    <section id="view-excel" class="view-section">
+      <div class="page-topbar">
+        <button class="back-btn" onclick="navigateTo('home')">← کور پاڼه</button>
+        <span class="creator-badge">📊 Mini Excel</span>
+      </div>
+
+      <div class="panel-card">
+        <h2 id="excelTitle">Mini Excel — د جدولونو او حساب پاڼه</h2>
+        <p class="panel-sub" id="excelSub">په خانو کې نومونه یا شمېرې ولیکئ، قطارونه/ستونونه زیات کړئ، جمع یې وګورئ او CSV ډاونلوډ کړئ.</p>
+
+        <div class="row-controls">
+          <button class="btn" id="btnAddRow" onclick="addExcelRow()">+ قطار زیات کړه</button>
+          <button class="btn btn-secondary" id="btnAddCol" onclick="addExcelCol()">+ ستون زیات کړه</button>
+          <button class="btn" id="btnSumCols" onclick="calculateExcelSums()">د ستونونو جمع (SUM)</button>
+          <button class="btn btn-success" id="btnExportCsv" onclick="exportExcelCsv()">CSV ډاونلوډ</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="sheet-table" id="excelTable">
+            <thead>
+              <tr id="excelHeadRow">
+                <th>#</th>
+                <th>A</th>
+                <th>B</th>
+                <th>C</th>
+                <th>D</th>
+              </tr>
+            </thead>
+            <tbody id="excelBody">
+              <tr>
+                <td>1</td>
+                <td contenteditable="true" oninput="calculateExcelSums()">100</td>
+                <td contenteditable="true" oninput="calculateExcelSums()">250</td>
+                <td contenteditable="true" oninput="calculateExcelSums()">150</td>
+                <td contenteditable="true" oninput="calculateExcelSums()">50</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td contenteditable="true" oninput="calculateExcelSums()">200</td>
+                <td contenteditable="true" oninput="calculateExcelSums()">120</td>
+                <td contenteditable="true" oninput="calculateExcelSums()">80</td>
+                <td contenteditable="true" oninput="calculateExcelSums()">75</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td contenteditable="true" oninput="calculateExcelSums()">150</td>
+                <td contenteditable="true" oninput="calculateExcelSums()">90</td>
+                <td contenteditable="true" oninput="calculateExcelSums()">110</td>
+                <td contenteditable="true" oninput="calculateExcelSums()">25</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr id="excelSumRow">
+                <th id="sumRowLabel">جمع</th>
+                <td id="sum-0">450</td>
+                <td id="sum-1">460</td>
+                <td id="sum-2">340</td>
+                <td id="sum-3">150</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WEATHER PAGE -->
+    <section id="view-weather" class="view-section">
+      <div class="page-topbar">
+        <button class="back-btn" onclick="navigateTo('home')">← کور پاڼه</button>
+        <span class="creator-badge">🌤️ د هوا حالات</span>
+      </div>
+
+      <div class="panel-card">
+        <h2 id="weatherTitle">د ښارونو د هوا حالات</h2>
+        <p class="panel-sub" id="weatherSub">ښار ولټوئ یا د ښارونو د هوا معلومات وګورئ.</p>
+
+        <div class="row-controls">
+          <input type="text" id="weatherSearch" oninput="renderWeatherCards()" placeholder="د ښار نوم ولیکئ (کابل، هرات، کندهار، مزار...)" />
+        </div>
+
+        <div class="weather-grid" id="weatherGrid"></div>
+      </div>
+    </section>
+
+    <!-- 5. GOOGLE MAPS PAGE -->
+    <section id="view-maps" class="view-section">
+      <div class="page-topbar">
+        <button class="back-btn" onclick="navigateTo('home')">← کور پاڼه</button>
+        <span class="creator-badge">🗺️ ګوګل مېپ</span>
+      </div>
+
+      <div class="panel-card">
+        <h2 id="mapsTitle">ګوګل مېپ او د ځایونو لټون</h2>
+        <p class="panel-sub" id="mapsSub">هر ښار یا پته ولیکئ ترڅو نقشه یې تازه شي یا په Google Maps کې پرانیستل شي.</p>
+
+        <div class="row-controls">
+          <input type="text" id="mapQuery" value="Kabul, Afghanistan" />
+          <button class="btn" id="btnUpdateMap" onclick="updateMap()">نقشه وښایه</button>
+          <a id="externalMapLink" class="btn btn-success" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kabul%2C%20Afghanistan">په Google Maps کې پرانیزئ ↗</a>
+        </div>
+
+        <div class="row-controls">
+          <button class="btn btn-secondary" onclick="setMapPlace('Kabul, Afghanistan')">کابل</button>
+          <button class="btn btn-secondary" onclick="setMapPlace('Herat, Afghanistan')">هرات</button>
+          <button class="btn btn-secondary" onclick="setMapPlace('Kandahar, Afghanistan')">کندهار</button>
+          <button class="btn btn-secondary" onclick="setMapPlace('Mazar-i-Sharif, Afghanistan')">مزار شریف</button>
+          <button class="btn btn-secondary" onclick="setMapPlace('Jalalabad, Afghanistan')">جلال آباد</button>
+        </div>
+
+        <iframe id="mapFrame" class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Kabul%2C%20Afghanistan&output=embed"></iframe>
+      </div>
+    </section>
+
+    <!-- 6. OFFLINE DICTIONARY PAGE -->
+    <section id="view-dictionary" class="view-section">
+      <div class="page-topbar">
+        <button class="back-btn" onclick="navigateTo('home')">← کور پاڼه</button>
+        <span class="creator-badge">📖 آفلاین ډیکشنري</span>
+      </div>
+
+      <div class="panel-card">
+        <h2 id="dictTitle">آفلاین ډیکشنري (پښتو — دري — انګلیسي)</h2>
+        <p class="panel-sub" id="dictSub">کلیمه په پښتو، دري یا انګلیسي ولیکئ ترڅو ژباړه یې ژر پیدا شي.</p>
+
+        <div class="row-controls">
+          <input type="text" id="dictInput" oninput="renderDictionary()" placeholder="کلیمه ولیکئ (مثلاً: کتاب، اوبه، علم، peace...)" />
+        </div>
+
+        <div class="dict-list" id="dictList"></div>
+      </div>
+    </section>
+
+    <!-- 7. DAILY ARTICLES PAGE -->
+    <section id="view-articles" class="view-section">
+      <div class="page-topbar">
+        <button class="back-btn" onclick="navigateTo('home')" id="artBackOrHome">← کور پاڼه</button>
+        <span class="creator-badge">📰 ورځني مطالب</span>
+      </div>
+
+      <div id="articlesListPanel" class="panel-card">
+        <h2 id="articlesTitle">ورځني مطالب او ګټورې لیکنې</h2>
+        <p class="panel-sub" id="articlesSub">په هر مطلب کلیک وکړئ ترڅو بشپړه پاڼه یې خلاصه شي.</p>
+        <div class="articles-list" id="articlesGrid"></div>
+      </div>
+
+      <div id="articleReaderPanel" class="panel-card" style="display:none;">
+        <button class="back-btn" style="margin-bottom: 1rem;" id="btnBackToArticles" onclick="closeArticleReader()">← ټولو مطالبو ته بېرته</button>
+        <h2 id="readerTitle"></h2>
+        <p class="panel-sub" id="readerMeta"></p>
+        <div class="article-body" id="readerBody"></div>
+      </div>
+    </section>
+
+    <!-- 8. AGE CALCULATOR PAGE -->
+    <section id="view-age" class="view-section">
+      <div class="page-topbar">
+        <button class="back-btn" onclick="navigateTo('home')">← کور پاڼه</button>
+        <span class="creator-badge">🎂 د عمر محاسبه</span>
+      </div>
+
+      <div class="panel-card">
+        <h2 id="ageTitle">د عمر دقیق محاسبه کوونکی</h2>
+        <p class="panel-sub" id="ageSub">د زیږون نېټه وټاکئ ترڅو عمر په کلونو، میاشتو او ورځو کې وښودل شي.</p>
+        <div class="row-controls">
+          <input type="date" id="dobInput" />
+          <button class="btn" id="btnCalcAge" onclick="calculateAge()">عمر محاسبه کړه</button>
+        </div>
+        <div id="ageResult" class="result-banner" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- 9. IMAGE COMPRESSOR PAGE -->
+    <section id="view-image" class="view-section">
+      <div class="page-topbar">
+        <button class="back-btn" onclick="navigateTo('home')">← کور پاڼه</button>
+        <span class="creator-badge">🖼️ د عکس حجم کمول</span>
+      </div>
+
+      <div class="panel-card">
+        <h2 id="imgTitle">د عکس حجم کموونکی</h2>
+        <p class="panel-sub" id="imgSub">عکس وټاکئ، د کیفیت کچه تنظیم کړئ او کم حجم شوی عکس ډاونلوډ کړئ.</p>
+        <div class="row-controls">
+          <input type="file" id="imgFile" accept="image/*" />
+          <label><span id="imgQualityLbl">کیفیت (%):</span> <input type="number" id="imgQuality" min="10" max="95" value="70" style="width:85px;" /></label>
+          <button class="btn" id="btnCompressImg" onclick="compressImageFile()">حجم کم کړه</button>
+        </div>
+        <div id="imgResult" class="result-banner" style="display:none;"></div>
+        <div style="margin-top:0.85rem;">
+          <a id="imgDownloadLink" class="btn btn-success" style="display:none;" download="asanhal-compressed.jpg">کم شوی عکس ډاونلوډ کړئ</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PASSWORD GENERATOR PAGE -->
+    <section id="view-password" class="view-section">
+      <div class="page-topbar">
+        <button class="back-btn" onclick="navigateTo('home')">← کور پاڼه</button>
+        <span class="creator-badge">🔐 پیاوړی پاسورډ</span>
+      </div>
+
+      <div class="panel-card">
+        <h2 id="passTitle">پیاوړی او خوندي پاسورډ جوړوونکی</h2>
+        <p class="panel-sub" id="passSub">د اوږدوالي شمېر وټاکئ او نوی پټنوم جوړ کړئ.</p>
+        <div class="row-controls">
+          <label><span id="passLenLbl">اوږدوالی:</span> <input type="number" id="passLen" min="6" max="40" value="14" style="width:85px;" /></label>
+          <button class="btn" id="btnGenPass" onclick="generatePassword()">پاسورډ جوړ کړه</button>
+          <button class="btn btn-secondary" id="btnCopyPass" onclick="copyPassword()">کاپي</button>
+        </div>
+        <div id="passResult" class="result-banner" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT US PAGE -->
+    <section id="view-about" class="view-section">
+      <div class="page-topbar">
+        <button class="back-btn" onclick="navigateTo('home')">← کور پاڼه</button>
+        <span class="creator-badge">ℹ️ زموږ په اړه</span>
+      </div>
+
+      <div class="panel-card">
+        <h2 id="aboutHeading">زموږ په اړه (About Us)</h2>
+        <p class="panel-sub" id="aboutCreatorLine">جوړوونکی: اطيع اللّٰه کيهان (Atiullah Kaihan)</p>
+        <p id="aboutP1" style="margin-bottom:0.85rem;"></p>
+        <p id="aboutP2"></p>
+      </div>
+    </section>
+
+    <!-- PRIVACY POLICY PAGE -->
+    <section id="view-privacy" class="view-section">
+      <div class="page-topbar">
+        <button class="back-btn" onclick="navigateTo('home')">← کور پاڼه</button>
+        <span class="creator-badge">🛡️ د محرمیت پالیسي</span>
+      </div>
+
+      <div class="panel-card">
+        <h2 id="privacyHeading">د محرمیت پالیسي (Privacy Policy)</h2>
+        <p class="panel-sub" id="privacySub"></p>
+        <ul class="legal-list" id="privacyPoints"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div id="footerCopy">© 2026 AsanHal — جوړوونکی: اطيع اللّٰه کيهان</div>
+      <div class="footer-links">
+        <button class="nav-link-btn" onclick="navigateTo('about')" id="ftrAboutBtn">زموږ په اړه</button>
+        <button class="nav-link-btn" onclick="navigateTo('privacy')" id="ftrPrivacyBtn">د محرمیت پالیسي</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const i18n = {
+      ps: {
+        dir: "rtl",
+        logo: "AsanHal — اسان حل",
+        creator: "جوړوونکی: اطيع اللّٰه کيهان",
+        hdrAbout: "زموږ په اړه",
+        hdrPrivacy: "د محرمیت پالیسي",
+        heroTitle: "د ورځنیو ستونزو اسانه، چټک او وړیا حل",
+        heroSub: "په پښتو، دري او انګلیسي ژبو کې هره برخه په جلا پاڼه کې پرانیزئ او بې له لګښت څخه ګټه ترې واخلئ.",
+        searchPh: "دلته برخه یا وسیله ولټوئ (تقویم، ورد، اکسل، هوا، نقشه، ډیکشنري...)",
+        openLabel: "پاڼه پرانیزئ ←",
+        backHome: "← کور پاڼه",
+        footer: "© 2026 AsanHal — جوړوونکی: اطيع اللّٰه کيهان",
+        aboutHeading: "زموږ په اړه (About Us)",
+        aboutCreator: "جوړوونکی: اطيع اللّٰه کيهان (Atiullah Kaihan)",
+        aboutP1: "AsanHal (اسان حل) یو وړیا او څوژبیز آنلاین پلیټفارم دی چې د اطيع اللّٰه کيهان له خوا جوړ شوی ترڅو خلک په پښتو، دري او انګلیسي ژبو کې تقویم، Mini Word، Mini Excel، هوا، نقشه، ډیکشنري، ورځني مطالب او نورو وسایلو ته بې له لګښت لاسرسی ولري.",
+        aboutP2: "موخه مو د ورځنیو کارونو اسانتیا، د وخت سپما او هر چا ته د ګټورو وسایلو برابرول دي.",
+        privacyHeading: "د محرمیت پالیسي (Privacy Policy)",
+        privacySub: "په AsanHal کې د کاروونکو د محرمیت درناوی کېږي:",
+        privacyItems: [
+          "د وسایلو د کارولو لپاره له تاسو څخه د نوم، پټنوم یا حساسو شخصي معلوماتو غوښتنه نه کېږي.",
+          "ډېری وسایل (لکه Mini Word، Mini Excel، د عمر محاسبه، د عکس حجم کمول او پاسورډ جوړوونکی) مستقیم ستاسو په خپل براوزر کې کار کوي.",
+          "د ژبې د خوښې ساتلو یا عمومي فعالیت لپاره معیاري براوزر امکانات او د دریمې ډلې خدمتونو/اعلاناتو په صورت کې د هغوی کوکیز پالیسي تطبیقېدای شي.",
+          "د پوښتنو او نظرونو لپاره له جوړونکي (اطيع اللّٰه کيهان) سره اړیکه نیولی شئ."
+        ]
+      },
+      fa: {
+        dir: "rtl",
+        logo: "AsanHal — راه حل آسان",
+        creator: "سازنده: اطيع اللّٰه کيهان",
+        hdrAbout: "درباره ما",
+        hdrPrivacy: "حریم خصوصی",
+        heroTitle: "راه حل آسان، سریع و رایگان برای نیازهای روزمره",
+        heroSub: "به زبان‌های دری، پشتو و انگلیسی هر بخش را در صفحه جداگانه باز کنید و رایگان استفاده نمایید.",
+        searchPh: "بخش یا ابزار مورد نظر را جستجو کنید (تقویم، ورد، اکسل، هوا، نقشه، دیکشنری...)",
+        openLabel: "باز کردن صفحه ←",
+        backHome: "← صفحه اصلی",
+        footer: "© 2026 AsanHal — سازنده: اطيع اللّٰه کيهان",
+        aboutHeading: "درباره ما (About Us)",
+        aboutCreator: "سازنده: اطيع اللّٰه کيهان (Atiullah Kaihan)",
+        aboutP1: "AsanHal (راه حل آسان) یک پلتفرم رایگان و چندزبانه است که توسط اطيع اللّٰه کيهان ایجاد شده تا کاربران به زبان‌های دری، پشتو و انگلیسی به تقویم، Mini Word، Mini Excel، هوا، نقشه، دیکشنری، مطالب روزمره و سایر ابزارها دسترسی داشته باشند.",
+        aboutP2: "هدف ما ساده‌سازی کارهای روزمره، صرفه‌جویی در وقت و فراهم کردن ابزارهای کاربردی برای همه است.",
+        privacyHeading: "سیاست حفظ حریم خصوصی (Privacy Policy)",
+        privacySub: "در AsanHal حفظ حریم خصوصی کاربران اهمیت دارد:",
+        privacyItems: [
+          "برای استفاده از ابزارها نیازی به ثبت نام، رمز عبور یا ارائه اطلاعات حساس شخصی نیست.",
+          "بسیاری از ابزارها (مانند Mini Word، Mini Excel، محاسبه سن، کاهش حجم عکس و سازنده رمز) مستقیماً در مرورگر شما اجرا می‌شوند.",
+          "برای حفظ انتخاب زبان یا بهبود عملکرد از امکانات استاندارد مرورگر استفاده می‌شود و در صورت فعال‌سازی تبلیغات یا سرویس‌های ثالث، سیاست کوکی همان سرویس‌ها اعمال می‌گردد.",
+          "برای ارسال نظرات یا پرسش‌ها می‌توانید با سازنده (اطيع اللّٰه کيهان) در تماس شوید."
+        ]
+      },
+      en: {
+        dir: "ltr",
+        logo: "AsanHal — Easy Solutions",
+        creator: "Creator: Atiullah Kaihan (اطيع اللّٰه کيهان)",
+        hdrAbout: "About Us",
+        hdrPrivacy: "Privacy Policy",
+        heroTitle: "Free, Fast & Practical Solutions for Everyday Needs",
+        heroSub: "Open each section on its own page in Pashto, Dari, and English—completely free.",
+        searchPh: "Search a page or tool (calendar, word, excel, weather, maps, dictionary...)",
+        openLabel: "Open Page →",
+        backHome: "← Home",
+        footer: "© 2026 AsanHal — Created by Atiullah Kaihan (اطيع اللّٰه کيهان)",
+        aboutHeading: "About Us",
+        aboutCreator: "Creator: Atiullah Kaihan (اطيع اللّٰه کيهان)",
+        aboutP1: "AsanHal is a free multilingual platform created by Atiullah Kaihan (اطيع اللّٰه کيهان) offering a multi-calendar page, Mini Word, Mini Excel, weather, maps, offline dictionary, daily articles, and utilities in Pashto, Dari, and English.",
+        aboutP2: "Our goal is to save time and make helpful digital tools accessible to everyone without friction.",
+        privacyHeading: "Privacy Policy",
+        privacySub: "At AsanHal, user privacy is respected:",
+        privacyItems: [
+          "Core tools work without requiring accounts, passwords, or sensitive personal data.",
+          "Many utilities (such as Mini Word, Mini Excel, age calculator, image compressor, and password generator) run locally in your browser.",
+          "Standard browser storage or third-party services/ads (if enabled later) follow their respective cookie and privacy terms.",
+          "For questions or feedback, contact the creator, Atiullah Kaihan (اطيع اللّٰه کيهان)."
+        ]
+      }
+    };
+
+    const weatherCities = [
+      { namePs: "کابل", nameFa: "کابل", nameEn: "Kabul", temp: "14°C", condPs: "لمریز او معتدل", condFa: "آفتابی و معتدل", condEn: "Sunny & Mild", wind: "12 km/h" },
+      { namePs: "هرات", nameFa: "هرات", nameEn: "Herat", temp: "17°C", condPs: "صافه هوا", condFa: "هوای صاف", condEn: "Clear Sky", wind: "15 km/h" },
+      { namePs: "کندهار", nameFa: "قندهار", nameEn: "Kandahar", temp: "21°C", condPs: "وچه او لمریزه", condFa: "خشک و آفتابی", condEn: "Sunny", wind: "10 km/h" },
+      { namePs: "مزار شریف", nameFa: "مزار شریف", nameEn: "Mazar-i-Sharif", temp: "15°C", condPs: "لږ ورېځ", condFa: "کمی ابری", condEn: "Partly Cloudy", wind: "14 km/h" },
+      { namePs: "جلال آباد", nameFa: "جلال‌آباد", nameEn: "Jalalabad", temp: "23°C", condPs: "تود او لمریز", condFa: "گرم و آفتابی", condEn: "Warm & Sunny", wind: "8 km/h" },
+      { namePs: "تهران", nameFa: "تهران", nameEn: "Tehran", temp: "13°C", condPs: "ورېځیز", condFa: "ابری", condEn: "Cloudy", wind: "16 km/h" }
+    ];
+
+    const dictionaryEntries = [
+      { ps: "علم / پوهه", fa: "دانش / علم", en: "Knowledge / Science" },
+      { ps: "سوله", fa: "صلح", en: "Peace" },
+      { ps: "کتاب", fa: "کتاب", en: "Book" },
+      { ps: "اوبه", fa: "آب", en: "Water" },
+      { ps: "همکاري", fa: "همکاری", en: "Cooperation" },
+      { ps: "رڼا", fa: "روشنایی / نور", en: "Light" },
+      { ps: "وخت", fa: "زمان / وقت", en: "Time" },
+      { ps: "روغتیا", fa: "سلامتی / صحت", en: "Health" }
+    ];
+
+    const dailyArticles = [
+      {
+        id: "time-management",
+        titlePs: "د ورځني وخت د منظم کولو ۵ ساده لارې",
+        titleFa: "۵ روش ساده برای مدیریت منظم زمان روزانه",
+        titleEn: "5 Simple Ways to Organize Daily Time",
+        metaPs: "لیکوال: اطيع اللّٰه کيهان | برخه: تولیدیت",
+        metaFa: "نویسنده: اطيع اللّٰه کيهان | بخش: بهره‌وری",
+        metaEn: "By: Atiullah Kaihan | Category: Productivity",
+        bodyPs: "۱. د شپې له خوا د سبا درې مهم کارونه وټاکئ.\n۲. لوی کارونه په کوچنیو ګامونو ووېشئ.\n۳. د کار پر مهال غیر ضروري خبرتیاوې بندې کړئ.\n۴. د تمرکز ترڅنګ لنډې دمې هم وکړئ.\n۵. د ورځې په پای کې وګورئ چې کوم کارونه بشپړ شول.",
+        bodyFa: "۱. شب قبل سه کار مهم فردا را مشخص کنید.\n۲. کارهای بزرگ را به گام‌های کوچک تقسیم کنید.\n۳. هنگام کار اعلان‌های غیرضروری را خاموش کنید.\n۴. در کنار تمرکز، استراحت‌های کوتاه داشته باشید.\n۵. در پایان روز میزان پیشرفت خود را بررسی کنید.",
+        bodyEn: "1. Pick three top priorities the night before.\n2. Break large tasks into small actionable steps.\n3. Mute non-essential notifications during focus blocks.\n4. Take short breaks to sustain mental clarity.\n5. Review completed tasks at the end of the day."
+      },
+      {
+        id: "digital-safety",
+        titlePs: "د آنلاین حسابونو د امنیت بنسټیزې لارښوونې",
+        titleFa: "نکات اساسی برای امنیت حساب‌های آنلاین",
+        titleEn: "Essential Tips for Online Account Security",
+        metaPs: "لیکوال: اطيع اللّٰه کيهان | برخه: ډیجیټل امنیت",
+        metaFa: "نویسنده: اطيع اللّٰه کيهان | بخش: امنیت دیجیتال",
+        metaEn: "By: Atiullah Kaihan | Category: Digital Safety",
+        bodyPs: "۱. د هر حساب لپاره جلا او پیاوړی پټنوم وکاروئ.\n۲. دوه پړاوه تایید (2FA) فعال کړئ.\n۳. مشکوکو لینکونو باندې له کلیک کولو ډډه وکړئ.\n۴. خپل براوزر او اپلیکېشنونه تل تازه وساتئ.",
+        bodyFa: "۱. برای هر حساب رمز عبور جداگانه و قوی بسازید.\n۲. احراز هویت دومرحله‌ای (2FA) را فعال کنید.\n۳. روی لینک‌های مشکوک کلیک نکنید.\n۴. مرورگر و برنامه‌های خود را همیشه به‌روز نگه دارید.",
+        bodyEn: "1. Use unique, strong passwords for every account.\n2. Enable two-factor authentication (2FA).\n3. Avoid clicking suspicious links or attachments.\n4. Keep your browser and operating system updated."
+      },
+      {
+        id: "effective-writing",
+        titlePs: "د روښانه او اغېزمنې لیکنې اصول",
+        titleFa: "اصول نگارش روشن و مؤثر",
+        titleEn: "Principles of Clear & Effective Writing",
+        metaPs: "لیکوال: اطيع اللّٰه کيهان | برخه: لیکوالي",
+        metaFa: "نویسنده: اطيع اللّٰه کيهان | بخش: نگارش",
+        metaEn: "By: Atiullah Kaihan | Category: Writing",
+        bodyPs: "۱. لنډې او روښانه جملې ولیکئ.\n۲. هر پراګراف یوازې یو اصلي فکر ته ځانګړی کړئ.\n۳. د سرلیکونو او نښو په مرسته متن د لوستلو وړ وګرځوئ.\n۴. له لیکلو وروسته متن یو ځل بیا وګورئ.",
+        bodyFa: "۱. جملات کوتاه و روشن بنویسید.\n۲. هر پاراگراف را به یک ایده اصلی اختصاص دهید.\n۳. با تیتر و نشانه‌گذاری متن را خوانا کنید.\n۴. پس از نگارش، متن را یک بار بازبینی نمایید.",
+        bodyEn: "1. Keep sentences concise and direct.\n2. Focus each paragraph on a single main idea.\n3. Use headings and lists to improve readability.\n4. Proofread your draft before sharing."
+      }
+    ];
+
+    let currentLang = "ps";
+
+    function navigateTo(viewName) {
+      document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+      const target = document.getElementById("view-" + viewName);
+      if (target) {
+        target.classList.add("active");
+      }
+      document.getElementById("hdrAboutBtn").classList.toggle("active", viewName === "about");
+      document.getElementById("hdrPrivacyBtn").classList.toggle("active", viewName === "privacy");
+
+      if (viewName === "articles") {
+        closeArticleReader();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const t = i18n[lang];
+
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+
+      document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.remove("active"));
+      document.getElementById("btn-" + lang).classList.add("active");
+
+      document.getElementById("brandLogo").textContent = t.logo;
+      document.getElementById("creatorBadge").textContent = t.creator;
+      document.getElementById("hdrAboutBtn").textContent = t.hdrAbout;
+      document.getElementById("hdrPrivacyBtn").textContent = t.hdrPrivacy;
+      document.getElementById("ftrAboutBtn").textContent = t.hdrAbout;
+      document.getElementById("ftrPrivacyBtn").textContent = t.hdrPrivacy;
+
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroSubtitle").textContent = t.heroSub;
+      document.getElementById("homeSearch").placeholder = t.searchPh;
+      document.getElementById("footerCopy").textContent = t.footer;
+
+      document.querySelectorAll(".module-cta").forEach(el => {
+        el.textContent = t.openLabel;
+      });
+
+      document.querySelectorAll(".back-btn").forEach(btn => {
+        if (btn.id !== "btnBackToArticles") {
+          btn.textContent = t.backHome;
+        }
+      });
+
+      // About & Privacy
+      document.getElementById("aboutHeading").textContent = t.aboutHeading;
+      document.getElementById("aboutCreatorLine").textContent = t.aboutCreator;
+      document.getElementById("aboutP1").textContent = t.aboutP1;
+      document.getElementById("aboutP2").textContent = t.aboutP2;
+
+      document.getElementById("privacyHeading").textContent = t.privacyHeading;
+      document.getElementById("privacySub").textContent = t.privacySub;
+      const listEl = document.getElementById("privacyPoints");
+      listEl.innerHTML = "";
+      t.privacyItems.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        listEl.appendChild(li);
+      });
+
+      renderCalendarDates();
+      renderWeatherCards();
+      renderDictionary();
+      renderArticlesList();
+    }
+
+    function filterHomeCards() {
+      const q = document.getElementById("homeSearch").value.trim().toLowerCase();
+      document.querySelectorAll(".module-card").forEach(card => {
+        const text = (card.textContent + " " + (card.dataset.keywords || "")).toLowerCase();
+        card.style.display = !q || text.includes(q) ? "flex" : "none";
+      });
+    }
+
+    // Calendar & Arithmetic Dates
+    function renderCalendarDates() {
+      const now = new Date();
+      const locale = currentLang === "en" ? "en-US" : (currentLang === "fa" ? "fa-IR" : "ps-AF");
+
+      const gregorianStr = new Intl.DateTimeFormat(locale, {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        calendar: "gregory"
+      }).format(now);
+
+      const shamsiStr = new Intl.DateTimeFormat(locale, {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        calendar: "persian"
+      }).format(now);
+
+      const qamariStr = new Intl.DateTimeFormat(locale, {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        calendar: "islamic-civil"
+      }).format(now);
+
+      document.getElementById("valGregorian").textContent = gregorianStr;
+      document.getElementById("valShamsi").textContent = shamsiStr;
+      document.getElementById("valQamari").textContent = qamariStr;
+    }
+
+    function initArithmeticDates() {
+      const todayIso = new Date().toISOString().slice(0, 10);
+      document.getElementById("startDate").value = todayIso;
+      document.getElementById("endDate").value = todayIso;
+      document.getElementById("baseDate").value = todayIso;
+    }
+
+    function calcDateDiff() {
+      const s = document.getElementById("startDate").value;
+      const e = document.getElementById("endDate").value;
+      const box = document.getElementById("diffResult");
+      if (!s || !e) return;
+
+      const d1 = new Date(s + "T00:00:00");
+      const d2 = new Date(e + "T00:00:00");
+      const diffDays = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+      const absDays = Math.abs(diffDays);
+      const weeks = (absDays / 7).toFixed(1);
+
+      box.style.display = "block";
+      if (currentLang === "en") {
+        box.textContent = `Difference: ${absDays} days (${weeks} weeks) — Signed difference: ${diffDays} days.`;
+      } else if (currentLang === "fa") {
+        box.textContent = `اختلاف: ${absDays} روز (${weeks} هفته) — اختلاف با علامت: ${diffDays} روز.`;
+      } else {
+        box.textContent = `توپیر: ${absDays} ورځې (${weeks} اوونۍ) — دقیق حسابي توپیر: ${diffDays} ورځې.`;
+      }
+    }
+
+    function calcOffsetDate() {
+      const base = document.getElementById("baseDate").value;
+      const offset = parseInt(document.getElementById("daysOffset").value, 10);
+      const box = document.getElementById("offsetResult");
+      if (!base || Number.isNaN(offset)) return;
+
+      const d = new Date(base + "T00:00:00");
+      d.setDate(d.getDate() + offset);
+      const isoOut = d.toISOString().slice(0, 10);
+
+      box.style.display = "block";
+      if (currentLang === "en") {
+        box.textContent = `Resulting Date: ${isoOut} (${d.toDateString()})`;
+      } else if (currentLang === "fa") {
+        box.textContent = `تاریخ جدید: ${isoOut}`;
+      } else {
+        box.textContent = `نوې حسابي نېټه: ${isoOut}`;
+      }
+    }
+
+    // Mini Word
+    function toggleWordStyle(prop) {
+      const editor = document.getElementById("wordEditor");
+      const current = editor.getAttribute("data-" + prop) === "true";
+      editor.setAttribute("data-" + prop, String(!current));
+    }
+
+    function clearWord() {
+      document.getElementById("wordEditor").innerText = "";
+      updateWordStats();
+    }
+
+    function updateWordStats() {
+      const text = document.getElementById("wordEditor").innerText || "";
+      const trimmed = text.trim();
+      const words = trimmed ? trimmed.split(/\s+/).length : 0;
+      const chars = text.replace(/\n/g, "").length;
+      const paras = trimmed ? trimmed.split(/\n+/).length : 0;
+
+      document.getElementById("wWords").textContent = words;
+      document.getElementById("wChars").textContent = chars;
+      document.getElementById("wParas").textContent = paras;
+    }
+
+    function downloadDoc() {
+      const htmlContent = document.getElementById("wordEditor").innerHTML || "";
+      const blob = new Blob(
+        [`<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'></head><body>${htmlContent}</body></html>`],
+        { type: "application/msword" }
+      );
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "asanhal-document.doc";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Mini Excel
+    function addExcelRow() {
+      const tbody = document.getElementById("excelBody");
+      const colCount = document.getElementById("excelHeadRow").children.length - 1;
+      const rowIndex = tbody.children.length + 1;
+      const tr = document.createElement("tr");
+
+      const numTd = document.createElement("td");
+      numTd.textContent = rowIndex;
+      tr.appendChild(numTd);
+
+      for (let c = 0; c < colCount; c++) {
+        const td = document.createElement("td");
+        td.contentEditable = "true";
+        td.textContent = "0";
+        td.oninput = calculateExcelSums;
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+      calculateExcelSums();
+    }
+
+    function addExcelCol() {
+      const headRow = document.getElementById("excelHeadRow");
+      const colIdx = headRow.children.length - 1;
+      const colLetter = String.fromCharCode(65 + colIdx);
+
+      const th = document.createElement("th");
+      th.textContent = colLetter;
+      headRow.appendChild(th);
+
+      document.querySelectorAll("#excelBody tr").forEach(tr => {
+        const td = document.createElement("td");
+        td.contentEditable = "true";
+        td.textContent = "0";
+        td.oninput = calculateExcelSums;
+        tr.appendChild(td);
+      });
+
+      const sumRow = document.getElementById("excelSumRow");
+      const sumTd = document.createElement("td");
+      sumTd.id = "sum-" + colIdx;
+      sumTd.textContent = "0";
+      sumRow.appendChild(sumTd);
+
+      calculateExcelSums();
+    }
+
+    function calculateExcelSums() {
+      const colCount = document.getElementById("excelHeadRow").children.length - 1;
+      for (let c = 0; c < colCount; c++) {
+        let sum = 0;
+        document.querySelectorAll("#excelBody tr").forEach(tr => {
+          const cell = tr.children[c + 1];
+          const val = parseFloat((cell ? cell.innerText : "0").replace(/,/g, ""));
+          if (!Number.isNaN(val)) sum += val;
+        });
+        const sumCell = document.getElementById("sum-" + c);
+        if (sumCell) sumCell.textContent = sum;
+      }
+    }
+
+    function exportExcelCsv() {
+      const rows = [];
+      document.querySelectorAll("#excelTable tr").forEach(tr => {
+        const cols = Array.from(tr.children).map(cell => `"${cell.innerText.replace(/"/g, '""')}"`);
+        rows.push(cols.join(","));
+      });
+      const blob = new Blob(["\uFEFF" + rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "asanhal-sheet.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Weather
+    function renderWeatherCards() {
+      const q = (document.getElementById("weatherSearch").value || "").trim().toLowerCase();
+      const grid = document.getElementById("weatherGrid");
+      grid.innerHTML = "";
+
+      weatherCities
+        .filter(city => !q || `${city.namePs} ${city.nameFa} ${city.nameEn}`.toLowerCase().includes(q))
+        .forEach(city => {
+          const name = currentLang === "en" ? city.nameEn : (currentLang === "fa" ? city.nameFa : city.namePs);
+          const cond = currentLang === "en" ? city.condEn : (currentLang === "fa" ? city.condFa : city.condPs);
+          const card = document.createElement("div");
+          card.className = "weather-card";
+          card.innerHTML = `<strong>${name}</strong><div class="weather-temp">${city.temp}</div><div>${cond}</div><small style="color:var(--muted)">💨 ${city.wind}</small>`;
+          grid.appendChild(card);
+        });
+    }
+
+    // Google Maps
+    function setMapPlace(place) {
+      document.getElementById("mapQuery").value = place;
+      updateMap();
+    }
+
+    function updateMap() {
+      const q = (document.getElementById("mapQuery").value || "Kabul, Afghanistan").trim();
+      const encoded = encodeURIComponent(q);
+      document.getElementById("mapFrame").src = `https://maps.google.com/maps?q=${encoded}&output=embed`;
+      document.getElementById("externalMapLink").href = `https://www.google.com/maps/search/?api=1&query=${encoded}`;
+    }
+
+    // Offline Dictionary
+    function renderDictionary() {
+      const q = (document.getElementById("dictInput").value || "").trim().toLowerCase();
+      const list = document.getElementById("dictList");
+      list.innerHTML = "";
+
+      dictionaryEntries
+        .filter(entry => !q || `${entry.ps} ${entry.fa} ${entry.en}`.toLowerCase().includes(q))
+        .forEach(entry => {
+          const div = document.createElement("div");
+          div.className = "dict-item";
+          div.innerHTML = `<strong>${entry.ps}</strong><span>${entry.fa}</span><span>${entry.en}</span>`;
+          list.appendChild(div);
+        });
+    }
+
+    // Articles
+    function renderArticlesList() {
+      const grid = document.getElementById("articlesGrid");
+      grid.innerHTML = "";
+
+      dailyArticles.forEach(art => {
+        const title = currentLang === "en" ? art.titleEn : (currentLang === "fa" ? art.titleFa : art.titlePs);
+        const body = currentLang === "en" ? art.bodyEn : (currentLang === "fa" ? art.bodyFa : art.bodyPs);
+        const card = document.createElement("div");
+        card.className = "article-card";
+        card.onclick = () => openArticleReader(art.id);
+        card.innerHTML = `<h3>${title}</h3><p>${body.split("\n")[0]}</p>`;
+        grid.appendChild(card);
+      });
+    }
+
+    function openArticleReader(id) {
+      const art = dailyArticles.find(a => a.id === id);
+      if (!art) return;
+
+      document.getElementById("articlesListPanel").style.display = "none";
+      document.getElementById("articleReaderPanel").style.display = "block";
+
+      document.getElementById("readerTitle").textContent = currentLang === "en" ? art.titleEn : (currentLang === "fa" ? art.titleFa : art.titlePs);
+      document.getElementById("readerMeta").textContent = currentLang === "en" ? art.metaEn : (currentLang === "fa" ? art.metaFa : art.metaPs);
+      document.getElementById("readerBody").textContent = currentLang === "en" ? art.bodyEn : (currentLang === "fa" ? art.bodyFa : art.bodyPs);
+    }
+
+    function closeArticleReader() {
+      document.getElementById("articleReaderPanel").style.display = "none";
+      document.getElementById("articlesListPanel").style.display = "block";
+    }
+
+    // Age Calculator
+    function calculateAge() {
+      const val = document.getElementById("dobInput").value;
+      const box = document.getElementById("ageResult");
+      if (!val) return;
+
+      const dob = new Date(val + "T00:00:00");
+      const now = new Date();
+      let years = now.getFullYear() - dob.getFullYear();
+      let months = now.getMonth() - dob.getMonth();
+      let days = now.getDate() - dob.getDate();
+
+      if (days < 0) {
+        months--;
+        days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+      }
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+
+      box.style.display = "block";
+      if (currentLang === "en") {
+        box.textContent = `Your age: ${years} years, ${months} months, ${days} days.`;
+      } else if (currentLang === "fa") {
+        box.textContent = `سن شما: ${years} سال، ${months} ماه و ${days} روز.`;
+      } else {
+        box.textContent = `ستاسو عمر: ${years} کاله، ${months} میاشتې او ${days} ورځې.`;
+      }
+    }
+
+    // Image Compressor
+    function compressImageFile() {
+      const input = document.getElementById("imgFile");
+      const qualityPct = Math.min(95, Math.max(10, parseInt(document.getElementById("imgQuality").value, 10) || 70));
+      const box = document.getElementById("imgResult");
+      const link = document.getElementById("imgDownloadLink");
+
+      if (!input.files || !input.files[0]) return;
+      const file = input.files[0];
+      const reader = new FileReader();
+
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          canvas.width = img.width;
+          canvas.height = img.height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0);
+
+          canvas.toBlob(function(blob) {
+            if (!blob) return;
+            const origKb = (file.size / 1024).toFixed(1);
+            const newKb = (blob.size / 1024).toFixed(1);
+            box.style.display = "block";
+            box.textContent = currentLang === "en"
+              ? `Original: ${origKb} KB → Compressed: ${newKb} KB`
+              : (currentLang === "fa" ? `حجم اولیه: ${origKb} KB ← حجم جدید: ${newKb} KB` : `لومړنی حجم: ${origKb} KB ← نوی حجم: ${newKb} KB`);
+
+            link.href = URL.createObjectURL(blob);
+            link.style.display = "inline-flex";
+          }, "image/jpeg", qualityPct / 100);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Password Generator
+    function generatePassword() {
+      const len = Math.min(40, Math.max(6, parseInt(document.getElementById("passLen").value, 10) || 14));
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*";
+      let pass = "";
+      for (let i = 0; i < len; i++) {
+        pass += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      const box = document.getElementById("passResult");
+      box.style.display = "block";
+      box.textContent = pass;
+    }
+
+    function copyPassword() {
+      const box = document.getElementById("passResult");
+      if (!box.textContent) return;
+      navigator.clipboard?.writeText(box.textContent).catch(() => {});
+    }
+
+    // Init
+    initArithmeticDates();
+    setLanguage("ps");
+  </script>
+</body>
+</html>
